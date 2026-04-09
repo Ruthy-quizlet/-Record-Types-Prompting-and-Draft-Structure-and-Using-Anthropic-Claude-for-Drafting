@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to "Record Types, Prompting, and Draft Structure and Using Anthropic Claude for Drafting Quiz"</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+max-width: 800px;
+margin: 0 auto;
+padding: 20px;
+line-height: 1.6;
+background-color: #f5f5f5;
+}
+.container {
+background-color: white;
+border-radius: 10px;
+padding: 20px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.quiz-container {
+background-color: white;
+border-radius: 10px;
+padding: 20px;
+margin-bottom: 20px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.welcome-screen, .name-screen, .completion-screen {
+text-align: center;
+padding: 40px 20px;
+}
+.question {
+font-weight: bold;
+margin-bottom: 15px;
+}
+.options {
+margin-bottom: 15px;
+}
+.option {
+display: block;
+margin: 10px 0;
+padding: 10px;
+background-color: #fff;
+border: 1px solid #ddd;
+border-radius: 5px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+.option:hover {
+background-color: #f0f0f0;
+}
+.selected {
+background-color: #e0e0ff;
+border-color: #b0b0ff;
+}
+.btn {
+padding: 10px 15px;
+background-color: #4CAF50;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+margin-right: 10px;
+transition: background-color 0.3s;
+}
+.btn:hover {
+background-color: #45a049;
+}
+.btn:disabled {
+background-color: #cccccc;
+cursor: not-allowed;
+}
+.btn.skip {
+background-color: #ff9800;
+}
+.btn.skip:hover {
+background-color: #e68a00;
+}
+.btn.restart {
+background-color: #f44336;
+}
+.btn.restart:hover {
+background-color: #d32f2f;
+}
+.btn.download {
+background-color: #2196F3;
+margin-top: 20px;
+}
+.btn.download:hover {
+background-color: #0b7dda;
+}
+.progress {
+margin-bottom: 20px;
+background-color: #e0e0e0;
+border-radius: 5px;
+height: 10px;
+overflow: hidden;
+}
+.progress-bar {
+height: 100%;
+background-color: #4CAF50;
+transition: width 0.3s ease;
+}
+.feedback {
+margin: 15px 0;
+padding: 10px;
+border-radius: 5px;
+}
+.success {
+background-color: #d4edda;
+color: #155724;
+}
+.error {
+background-color: #f8d7da;
+color: #721c24;
+}
+.warning {
+background-color: #fff3cd;
+color: #856404;
+}
+.quiz-title {
+color: #333;
+border-bottom: 2px solid #4CAF50;
+padding-bottom: 5px;
+margin-bottom: 20px;
+}
+.score-display {
+font-weight: bold;
+margin: 10px 0;
+font-size: 18px;
+}
+.button-container {
+margin-top: 20px;
+display: flex;
+justify-content: space-between;
+}
+.name-input {
+width: 100%;
+padding: 10px;
+margin: 20px 0;
+border: 1px solid #ddd;
+border-radius: 5px;
+font-size: 16px;
+}
+.results-container {
+margin-top: 20px;
+border: 1px solid #ddd;
+border-radius: 5px;
+padding: 15px;
+background-color: #f9f9f9;
+}
+.result-item {
+margin-bottom: 10px;
+padding-bottom: 10px;
+border-bottom: 1px solid #eee;
+}
+.certificate {
+border: 5px solid #4CAF50;
+padding: 20px;
+margin-top: 20px;
+text-align: center;
+background-color: #f9f9f9;
+}
+.certificate h2 {
+color: #4CAF50;
+}
+.hidden {
+display: none;
+}
+.question-counter {
+font-size: 14px;
+color: #666;
+margin-bottom: 15px;
+}
+.perfect-score {
+color: #155724;
+font-size: 24px;
+margin-bottom: 20px;
+}
+.incomplete-score {
+color: #721c24;
+font-size: 18px;
+margin-bottom: 20px;
+}
+.quiz-results {
+text-align: left;
+margin-top: 20px;
+max-height: 400px;
+overflow-y: auto;
+border: 1px solid #ddd;
+padding: 15px;
+background-color: #f9f9f9;
+}
+.attempts-info {
+margin: 15px 0;
+padding: 10px;
+background-color: #e8f4f8;
+border-radius: 5px;
+text-align: left;
+}
+.incorrect-answers {
+color: #721c24;
+background-color: #f8d7da;
+padding: 10px;
+border-radius: 5px;
+margin-top: 10px;
+text-align: left;
+}
+.attempt-history {
+margin-top: 20px;
+text-align: left;
+}
+.attempt-item {
+margin-bottom: 10px;
+padding: 10px;
+background-color: #f0f0f0;
+border-radius: 5px;
+}
+.download-section {
+margin-top: 20px;
+text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- Welcome Screen -->
+<div id="welcome-screen" class="welcome-screen">
+<h1>Introduction to "Record Types, Prompting, and Draft Structure and Using Anthropic Claude for Drafting Quiz"</h1>
+<p>Welcome to the quiz.</p>
+<p>This quiz contains 15 questions about record types, prompting, draft structure, and using Anthropic Claude for drafting.</p>
+<p><strong>You must answer all 15 questions correctly (15/15) to complete the quiz successfully.</strong></p>
+<p>You can skip questions and return to them later, but you must get every question right to pass.</p>
+<button id="start-btn" class="btn">I'm Ready to Start</button>
+</div>
+
+<!-- Name Input Screen -->
+<div id="name-screen" class="name-screen hidden">
+<h1>Enter Your Name</h1>
+<p>Please enter your full name to begin the quiz:</p>
+<input type="text" id="user-name" class="name-input" placeholder="Your Full Name">
+<button id="submit-name-btn" class="btn">Start Quiz</button>
+</div>
+
+<!-- Quiz Container -->
+<div id="quiz-section" class="hidden">
+<div class="progress">
+<div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+</div>
+<h2 class="quiz-title">Introduction to "Record Types, Prompting, and Draft Structure and Using Anthropic Claude for Drafting Quiz"</h2>
+<div class="question-counter">Question <span id="question-number">1</span> of 15</div>
+<div class="score-display">Correct Answers: <span id="correct-count">0</span>/15</div>
+<div id="feedback" class="feedback"></div>
+<div class="quiz-container" id="quiz-container">
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="button-container">
+<button class="btn" id="submit-btn">Submit Answer</button>
+<button class="btn skip" id="skip-btn">Skip Question</button>
+</div>
+</div>
+</div>
+
+<!-- Completion Screen -->
+<div id="completion-screen" class="completion-screen hidden">
+<h1>Quiz Completed!</h1>
+<div id="completion-message"></div>
+<div id="certificate-section" class="hidden">
+<div class="certificate">
+<h2>Certificate of Completion</h2>
+<p>This certifies that</p>
+<h3 id="certificate-name"></h3>
+<p>has successfully completed the quiz</p>
+<p>with a perfect score of 15/15</p>
+<p>Date: <span id="completion-date"></span></p>
+</div>
+<div id="attempts-info" class="attempts-info"></div>
+<div id="quiz-results" class="quiz-results"></div>
+<div class="download-section">
+<button id="download-report-btn" class="btn download">Download Complete Quiz Report</button>
+</div>
+</div>
+<button class="btn restart" id="restart-quiz-btn">Start New Quiz</button>
+</div>
+</div>
+
+<script>
+const TOTAL_QUESTIONS = 15;
+
+// Quiz data structure
+const quizQuestions = [
+{
+question: 'You are drafting an alert for regulations that will commence "on the day after registration". The regulations were registered yesterday. What record type should you use?',
+options: [
+"FYI",
+"Action Required",
+"Consultation",
+"Media Release"
+],
+correctAnswer: 1
+},
+{
+question: "You have drafted an alert for legislation with a staggered commencement date. The first provisions commence tomorrow, and others commence in six months. What record type should you use?",
+options: [
+"FYI for all provisions",
+"Action Required for all provisions",
+"Action Required for provisions commencing tomorrow, with a note about future provisions",
+"Two separate alerts: Action Required for immediate provisions and FYI for future provisions"
+],
+correctAnswer: 2
+},
+{
+question: "You receive a media release announcing a new workplace safety regulation that will commence in 14 days. How should you classify this alert?",
+options: [
+"Action Required, using Prompt C",
+"FYI, using Prompt D",
+"FYI, using Prompt F",
+"Action Required, using Prompt G"
+],
+correctAnswer: 1
+},
+{
+question: "You're researching an amendment bill and find that it was previously alerted on when introduced to Parliament. It has now received Royal Assent with provisions commencing immediately. How should you proceed?",
+options: [
+"Create a new alert using Prompt A",
+"Update the existing alert changing it from FYI to Action Required",
+"Determine it as non-alertable as it was previously alerted on",
+"Create a new alert using Prompt G"
+],
+correctAnswer: 1
+},
+{
+question: "You find a media release announcing the government's response to a previous consultation on environmental regulations. The response outlines planned changes but doesn't introduce any immediate regulatory changes. How should you classify this?",
+options: [
+"Action Required using Prompt C",
+"FYI using Prompt F",
+"Non-alertable as it's just a media release",
+"FYI using Prompt E"
+],
+correctAnswer: 1
+},
+{
+question: "You received a media release announcing the allocation of grants to specific organizations for environmental projects. How would you classify this?",
+options: [
+"Action Required using Prompt C",
+"FYI using Prompt F",
+"Non-alertable as it's about grants already allocated",
+"FYI using Prompt E"
+],
+correctAnswer: 2
+},
+{
+question: "You're assigned a bill that would amend privacy legislation. When checking the Portal, you find that the bill was previously alerted on when introduced, but has now progressed to the second reading. What should you do?",
+options: [
+"Create a new alert using Prompt A",
+"Update the existing alert with the new status",
+"Determine it as non-alertable at this stage",
+"Wait until it receives Royal Assent"
+],
+correctAnswer: 2
+},
+{
+question: "You're reviewing a legislative instrument that introduces new reporting requirements for financial institutions. The instrument was published today and commences in 5 business days. How should you classify this alert?",
+options: [
+"Action Required using Prompt C",
+"FYI using Prompt D",
+"Action Required using Prompt G",
+"FYI using Prompt F"
+],
+correctAnswer: 0
+},
+{
+question: "You receive a legislative instrument that introduces new workplace safety requirements with immediate effect. When checking emails, you find that a similar instrument was alerted last month, but for a different industry sector. How should you proceed?",
+options: [
+"Determine it as non-alertable as it's a duplicate",
+"Draft it as a new Action Required alert using Prompt C",
+"Update the previous alert to include this industry sector",
+"Email BU to determine if it should be a separate alert"
+],
+correctAnswer: 1
+},
+{
+question: "You're reviewing a bill that amends environmental protection legislation. The bill has passed both houses of Parliament but hasn't received Royal Assent yet. How should you classify this alert?",
+options: [
+"Action Required using Prompt A",
+"FYI using Prompt A",
+"FYI using Prompt G",
+"Non-alertable until Royal Assent"
+],
+correctAnswer: 1
+},
+{
+question: "What should be included in the User Message?",
+options: [
+"Only the legislation",
+"Only the explanatory memorandum",
+"Both legislation and explanatory memorandum",
+"Neither legislation nor explanatory memorandum"
+],
+correctAnswer: 2
+},
+{
+question: "What type of questions should be avoided when prompting Anthropic?",
+options: [
+"Open-ended questions",
+"Assuming questions",
+"Technical questions",
+"Legal questions"
+],
+correctAnswer: 1
+},
+{
+question: "What type of questions should be asked when prompting Anthropic?",
+options: [
+"Leading questions",
+"Closed-ended questions",
+"Open-ended questions",
+"Yes/no questions"
+],
+correctAnswer: 2
+},
+{
+question: "You are drafting an alert about a new Commonwealth regulation that will come into effect on 1 September 2024. Which of the following is the correct way to present the effective date?",
+options: [
+"Effective Date: 01/09/2024",
+"Effective Date: September 1, 2024",
+"Effective Date: 1 September 2024",
+"Effective Date: The first day of September 2024"
+],
+correctAnswer: 2
+},
+{
+question: "According to the process flow diagrams, what is the correct sequence for preparing content with Anthropic?",
+options: [
+"Access Anthropic → Set temperature → Use prompt template → Review response → Get code",
+"Use prompt template → Access Anthropic → Set temperature → Review response → Get code",
+"Set temperature → Access Anthropic → Use prompt template → Get code → Review response",
+"Access Anthropic → Use prompt template → Set temperature → Review response → Get code"
+],
+correctAnswer: 0
+}
+];
+
+// Quiz state
+let userName = "";
+let currentQuestionIndex = 0;
+let selectedOption = null;
+let correctAnswers = new Set();
+let answeredQuestions = new Set();
+let questionOrder = [];
+let userAnswers = [];
+let attemptCount = 1;
+let attemptHistory = [];
+let currentAttemptAnswers = [];
+let allAttemptsDetails = [];
+let currentAttemptDetails = {};
+
+// DOM elements
+const welcomeScreen = document.getElementById('welcome-screen');
+const nameScreen = document.getElementById('name-screen');
+const quizSection = document.getElementById('quiz-section');
+const completionScreen = document.getElementById('completion-screen');
+
+const questionElement = document.getElementById('question');
+const optionsElement = document.getElementById('options');
+const submitButton = document.getElementById('submit-btn');
+const skipButton = document.getElementById('skip-btn');
+const feedbackElement = document.getElementById('feedback');
+const questionNumberElement = document.getElementById('question-number');
+const correctCountElement = document.getElementById('correct-count');
+const progressBar = document.getElementById('progress-bar');
+
+const startButton = document.getElementById('start-btn');
+const submitNameButton = document.getElementById('submit-name-btn');
+const userNameInput = document.getElementById('user-name');
+const completionMessageElement = document.getElementById('completion-message');
+const certificateSectionElement = document.getElementById('certificate-section');
+const certificateNameElement = document.getElementById('certificate-name');
+const completionDateElement = document.getElementById('completion-date');
+const restartQuizButton = document.getElementById('restart-quiz-btn');
+const quizResultsElement = document.getElementById('quiz-results');
+const attemptsInfoElement = document.getElementById('attempts-info');
+const downloadReportButton = document.getElementById('download-report-btn');
+
+// Fisher-Yates shuffle algorithm
+function shuffleArray(array) {
+for (let i = array.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[array[i], array[j]] = [array[j], array[i]];
+}
+return array;
+}
+
+// Initialize the quiz
+function initQuiz() {
+questionOrder = Array.from({length: TOTAL_QUESTIONS}, (_, i) => i);
+
+if (attemptCount > 1) {
+const questionNumberMapping = questionOrder.map((_, index) => index);
+shuffleArray(questionOrder);
+
+for (let i = 0; i < questionOrder.length; i++) {
+const questionIndex = questionOrder[i];
+quizQuestions[questionIndex].displayNumber = questionNumberMapping[i] + 1;
+}
+} else {
+for (let i = 0; i < quizQuestions.length; i++) {
+quizQuestions[i].displayNumber = i + 1;
+}
+}
+
+startButton.addEventListener('click', showNameScreen);
+submitNameButton.addEventListener('click', startQuiz);
+submitButton.addEventListener('click', checkAnswer);
+skipButton.addEventListener('click', skipQuestion);
+restartQuizButton.addEventListener('click', restartQuiz);
+downloadReportButton.addEventListener('click', downloadQuizReport);
+
+userNameInput.addEventListener('keypress', function(e) {
+if (e.key === 'Enter') {
+startQuiz();
+}
+});
+}
+
+// Show name input screen
+function showNameScreen() {
+welcomeScreen.classList.add('hidden');
+nameScreen.classList.remove('hidden');
+userNameInput.focus();
+}
+
+// Start the quiz
+function startQuiz() {
+userName = userNameInput.value.trim();
+
+if (!userName) {
+alert("Please enter your name to continue.");
+return;
+}
+
+nameScreen.classList.add('hidden');
+quizSection.classList.remove('hidden');
+
+currentQuestionIndex = 0;
+userAnswers = Array(TOTAL_QUESTIONS).fill(null);
+currentAttemptAnswers = Array(TOTAL_QUESTIONS).fill(null);
+
+const startTime = new Date();
+
+currentAttemptDetails = {
+attemptNumber: attemptCount,
+startTime: startTime,
+endTime: null,
+answers: [],
+score: 0
+};
+
+loadQuestion();
+}
+
+// Load a question
+function loadQuestion() {
+feedbackElement.innerHTML = '';
+feedbackElement.className = 'feedback';
+
+if (currentQuestionIndex >= questionOrder.length) {
+if (correctAnswers.size >= TOTAL_QUESTIONS) {
+saveCurrentAttempt();
+showCompletionScreen(true);
+return;
+} else if (answeredQuestions.size >= TOTAL_QUESTIONS) {
+saveCurrentAttempt();
+showCompletionScreen(false);
+return;
+} else {
+for (let i = 0; i < questionOrder.length; i++) {
+if (!answeredQuestions.has(questionOrder[i])) {
+currentQuestionIndex = i;
+break;
+}
+}
+}
+}
+
+let questionIndex = questionOrder[currentQuestionIndex];
+let questionData = quizQuestions[questionIndex];
+
+questionElement.textContent = questionData.question;
+questionNumberElement.textContent = questionData.displayNumber || (questionIndex + 1);
+
+optionsElement.innerHTML = '';
+
+questionData.options.forEach((option, index) => {
+const optionElement = document.createElement('div');
+optionElement.className = 'option';
+optionElement.textContent = option;
+optionElement.dataset.index = index;
+optionElement.addEventListener('click', selectOption);
+optionsElement.appendChild(optionElement);
+
+if (userAnswers[questionIndex] === index) {
+optionElement.classList.add('selected');
+selectedOption = index;
+submitButton.disabled = false;
+}
+});
+
+if (userAnswers[questionIndex] === null) {
+selectedOption = null;
+submitButton.disabled = true;
+}
+
+updateProgress();
+}
+
+// Update progress display
+function updateProgress() {
+correctCountElement.textContent = correctAnswers.size;
+const progress = (correctAnswers.size / TOTAL_QUESTIONS) * 100;
+progressBar.style.width = `${progress}%`;
+}
+
+// Handle option selection
+function selectOption(e) {
+document.querySelectorAll('.option').forEach(option => {
+option.classList.remove('selected');
+});
+
+e.target.classList.add('selected');
+selectedOption = parseInt(e.target.dataset.index);
+submitButton.disabled = false;
+}
+
+// Skip the current question
+function skipQuestion() {
+currentQuestionIndex++;
+loadQuestion();
+}
+
+// Check the answer
+function checkAnswer() {
+let questionIndex = questionOrder[currentQuestionIndex];
+let questionData = quizQuestions[questionIndex];
+let correctAnswerIndex = questionData.correctAnswer;
+
+userAnswers[questionIndex] = selectedOption;
+currentAttemptAnswers[questionIndex] = selectedOption;
+
+currentAttemptDetails.answers[questionIndex] = {
+questionIndex: questionIndex,
+question: questionData.question,
+userAnswer: selectedOption,
+userAnswerText: questionData.options[selectedOption],
+correctAnswer: correctAnswerIndex,
+correctAnswerText: questionData.options[correctAnswerIndex],
+isCorrect: selectedOption === correctAnswerIndex,
+timestamp: new Date()
+};
+
+answeredQuestions.add(questionIndex);
+
+const isCorrect = selectedOption === correctAnswerIndex;
+
+if (isCorrect) {
+correctAnswers.add(questionIndex);
+feedbackElement.textContent = "Correct!";
+feedbackElement.className = "feedback success";
+} else {
+correctAnswers.delete(questionIndex);
+feedbackElement.textContent = "Incorrect. Please try again or skip to continue.";
+feedbackElement.className = "feedback error";
+}
+
+if (correctAnswers.size >= TOTAL_QUESTIONS) {
+setTimeout(() => {
+saveCurrentAttempt();
+showCompletionScreen(true);
+}, 2000);
+return;
+}
+
+if (answeredQuestions.size >= TOTAL_QUESTIONS && correctAnswers.size < TOTAL_QUESTIONS) {
+setTimeout(() => {
+saveCurrentAttempt();
+showCompletionScreen(false);
+}, 2000);
+return;
+}
+
+setTimeout(() => {
+currentQuestionIndex++;
+loadQuestion();
+}, 2000);
+}
+
+// Save the current attempt
+function saveCurrentAttempt() {
+currentAttemptDetails.endTime = new Date();
+currentAttemptDetails.score = correctAnswers.size;
+
+allAttemptsDetails.push(currentAttemptDetails);
+
+const incorrectAnswers = [];
+
+for (let i = 0; i < quizQuestions.length; i++) {
+if (currentAttemptAnswers[i] !== null && currentAttemptAnswers[i] !== quizQuestions[i].correctAnswer) {
+incorrectAnswers.push({
+questionIndex: i,
+question: quizQuestions[i].question,
+userAnswer: quizQuestions[i].options[currentAttemptAnswers[i]],
+correctAnswer: quizQuestions[i].options[quizQuestions[i].correctAnswer]
+});
+}
+}
+
+attemptHistory.push({
+attemptNumber: attemptCount,
+score: correctAnswers.size,
+incorrectAnswers: incorrectAnswers
+});
+
+attemptCount++;
+}
+
+// Show completion screen
+function showCompletionScreen(passed) {
+quizSection.classList.add('hidden');
+completionScreen.classList.remove('hidden');
+
+if (passed) {
+completionMessageElement.innerHTML = `
+<div class="perfect-score">🎉 Congratulations ${userName}! 🎉</div>
+<p>You have successfully completed the quiz with a perfect score of 15/15!</p>
+`;
+
+certificateSectionElement.classList.remove('hidden');
+certificateNameElement.textContent = userName;
+
+const today = new Date();
+completionDateElement.textContent = today.toLocaleDateString();
+
+displayAttemptsInfo();
+displayQuizResults();
+} else {
+completionMessageElement.innerHTML = `
+<div class="incomplete-score">Quiz Completed</div>
+<p>Hello ${userName}, you have answered all 15 questions.</p>
+<p>Your score: ${correctAnswers.size}/15</p>
+<p><strong>You need a perfect score of 15/15 to pass this quiz.</strong></p>
+<p>Please try again to achieve the required score.</p>
+`;
+
+const lastAttempt = attemptHistory[attemptHistory.length - 1];
+if (lastAttempt && lastAttempt.incorrectAnswers.length > 0) {
+let incorrectHtml = `<div class="incorrect-answers">
+<h3>Incorrect Answers:</h3>
+<ul>`;
+
+lastAttempt.incorrectAnswers.forEach(item => {
+incorrectHtml += `<li>
+<p><strong>Question ${item.questionIndex + 1}:</strong> ${item.question}</p>
+<p>Your answer: ${item.userAnswer}</p>
+<p>Correct answer: ${item.correctAnswer}</p>
+</li>`;
+});
+
+incorrectHtml += `</ul></div>`;
+completionMessageElement.innerHTML += incorrectHtml;
+}
+
+certificateSectionElement.classList.add('hidden');
+}
+}
+
+// Display attempts information
+function displayAttemptsInfo() {
+attemptsInfoElement.innerHTML = `<h3>Attempt Summary:</h3>`;
+
+if (attemptHistory.length === 1) {
+attemptsInfoElement.innerHTML += `<p>Congratulations! You passed on your first attempt with a perfect score of 15/15!</p>`;
+} else {
+attemptsInfoElement.innerHTML += `
+<p>You completed the quiz successfully on attempt #${attemptHistory.length} with a perfect score of 15/15.</p>
+<div class="attempt-history">
+<h4>Previous Attempts:</h4>
+`;
+
+for (let i = 0; i < attemptHistory.length - 1; i++) {
+const attempt = attemptHistory[i];
+attemptsInfoElement.innerHTML += `
+<div class="attempt-item">
+<p><strong>Attempt #${attempt.attemptNumber}:</strong> Score ${attempt.score}/15</p>
+<p>Incorrect answers: ${attempt.incorrectAnswers.length}</p>
+</div>
+`;
+}
+
+attemptsInfoElement.innerHTML += `</div>`;
+}
+}
+
+// Display quiz results
+function displayQuizResults() {
+quizResultsElement.innerHTML = '<h3>Quiz Results:</h3>';
+
+quizQuestions.forEach((question, index) => {
+const userAnswer = userAnswers[index];
+const correctAnswer = question.correctAnswer;
+const isCorrect = userAnswer === correctAnswer;
+
+const resultItem = document.createElement('div');
+resultItem.className = 'result-item';
+resultItem.innerHTML = `
+<p><strong>Question ${index + 1}:</strong> ${question.question}</p>
+<p><strong>Your answer:</strong> ${question.options[userAnswer]}</p>
+<p><strong>Status:</strong> <span style="color: ${isCorrect ? 'green' : 'red'}">${isCorrect ? 'Correct' : 'Incorrect'}</span></p>
+`;
+
+quizResultsElement.appendChild(resultItem);
+});
+}
+
+// Generate and download quiz report
+function downloadQuizReport() {
+let reportContent = `Quiz Report\n`;
+reportContent += `===============================================================\n\n`;
+reportContent += `Quiz Title: Introduction to "Record Types, Prompting, and Draft Structure and Using Anthropic Claude for Drafting Quiz"\n`;
+reportContent += `Name: ${userName}\n`;
+reportContent += `Date: ${new Date().toLocaleDateString()}\n`;
+reportContent += `Final Score: 15/15\n`;
+reportContent += `Number of Attempts: ${attemptHistory.length}\n\n`;
+
+reportContent += `ATTEMPT HISTORY\n`;
+reportContent += `===============\n\n`;
+
+allAttemptsDetails.forEach((attempt) => {
+reportContent += `Attempt #${attempt.attemptNumber}\n`;
+reportContent += `Date: ${attempt.startTime.toLocaleDateString()}\n`;
+reportContent += `Time Started: ${attempt.startTime.toLocaleTimeString()}\n`;
+reportContent += `Time Completed: ${attempt.endTime.toLocaleTimeString()}\n`;
+reportContent += `Score: ${attempt.score}/15\n\n`;
+
+reportContent += `Answers for Attempt #${attempt.attemptNumber}:\n`;
+reportContent += `----------------------------\n`;
+
+const sortedAnswers = [...attempt.answers].filter(a => a).sort((a, b) => a.questionIndex - b.questionIndex);
+
+sortedAnswers.forEach(answer => {
+reportContent += `Question ${answer.questionIndex + 1}: ${answer.question}\n`;
+reportContent += `Your Answer: ${answer.userAnswerText}\n`;
+reportContent += `Correct Answer: ${answer.correctAnswerText}\n`;
+reportContent += `Status: ${answer.isCorrect ? 'Correct' : 'Incorrect'}\n\n`;
+});
+
+reportContent += `\n`;
+});
+
+reportContent += `FINAL QUIZ RESULTS\n`;
+reportContent += `=================\n\n`;
+
+quizQuestions.forEach((question, index) => {
+const lastAttempt = allAttemptsDetails[allAttemptsDetails.length - 1];
+const answer = lastAttempt.answers[index];
+
+if (answer) {
+reportContent += `Question ${index + 1}: ${question.question}\n`;
+reportContent += `Your Answer: ${question.options[answer.userAnswer]}\n`;
+reportContent += `Correct Answer: ${question.options[question.correctAnswer]}\n`;
+reportContent += `Status: ${answer.isCorrect ? 'Correct' : 'Incorrect'}\n\n`;
+}
+});
+
+const blob = new Blob([reportContent], { type: 'text/plain' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `${userName.replace(/\s+/g, '_')}_Quiz_Report_${new Date().toISOString().slice(0,10)}.txt`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+}
+
+// Restart the quiz
+function restartQuiz() {
+currentQuestionIndex = 0;
+correctAnswers = new Set();
+answeredQuestions = new Set();
+selectedOption = null;
+userAnswers = Array(TOTAL_QUESTIONS).fill(null);
+currentAttemptAnswers = Array(TOTAL_QUESTIONS).fill(null);
+
+completionScreen.classList.add('hidden');
+welcomeScreen.classList.remove('hidden');
+userNameInput.value = '';
+}
+
+// Start the quiz
+initQuiz();
+</script>
+</body>
+</html>
